@@ -43,5 +43,14 @@ Keep all three under one registrable domain (ADR 0002). The domains above are pl
 - **Security headers**: the file sets the basic set. A Content-Security-Policy is not included yet; add it once the final
   third-party origins (Cloudinary, any analytics) are known.
 - **Backups**: enable Atlas backups; the API holds no files of its own in production (media lives in Cloudinary).
-- **Not verified here**: `render.yaml` has been written to Render's Blueprint format but has not been applied to a real
-  Render account, and a production build of the two sites has not been run in this session.
+- **Verified**: a fresh clone builds with `npm ci --include=dev && npm run build` for all three services (backend, public
+  site with every page prerendered, admin). The public-site build needs the API reachable and refuses to build without it.
+- **Not verified**: `render.yaml` has not been applied to a real Render account, and the API has not been started against
+  the production database.
+
+## Trying it before the domains exist
+`NEXT_PUBLIC_*` values are baked into the static sites at build time, and `CLIENT_ORIGINS` must match the browser origin
+exactly. To test on Render's own URLs first, set these to the `*.onrender.com` addresses (edit `render.yaml` before you
+create the Blueprint, or change the values in the dashboard and redeploy): `CLIENT_ORIGINS`, `PUBLIC_API_URL`,
+`NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_SITE_URL`. Switch them back to the real domains when you attach them, and
+redeploy both static sites so the new API address is baked in.

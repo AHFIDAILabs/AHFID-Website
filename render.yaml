@@ -11,6 +11,8 @@ services:
     startCommand: npm start
     healthCheckPath: /health
     envVars:
+      - key: NODE_VERSION
+        value: "22"          # Next.js 16 needs Node 20.9 or newer; pin it so a Render default change cannot break the build
       - key: NODE_ENV
         value: production
       - key: MONGODB_URI
@@ -53,6 +55,8 @@ services:
     buildCommand: npm ci --include=dev && npm run build
     staticPublishPath: out
     envVars:
+      - key: NODE_VERSION
+        value: "22"          # Next.js 16 needs Node 20.9 or newer; pin it so a Render default change cannot break the build
       - key: NEXT_PUBLIC_API_URL
         value: https://api.ahfid.org
       - key: NEXT_PUBLIC_SITE_URL
@@ -188,6 +192,8 @@ services:
     buildCommand: npm ci --include=dev && npm run build
     staticPublishPath: out
     envVars:
+      - key: NODE_VERSION
+        value: "22"          # Next.js 16 needs Node 20.9 or newer; pin it so a Render default change cannot break the build
       - key: NEXT_PUBLIC_API_URL
         value: https://api.ahfid.org
       - key: NEXT_PUBLIC_SITE_URL
