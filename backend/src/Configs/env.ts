@@ -40,6 +40,14 @@ export const env = {
     // Where enquiry notifications are delivered
     notifyTo: process.env.ENQUIRY_NOTIFY_TO || 'info@ahfid.org',
   },
+  // Microsoft Graph app-only mail (client credentials). Needs the Mail.Send application permission, admin-consented.
+  // Used in preference to SMTP when all four values are set. Graph always sends as `sender`, so MAIL_FROM is not used.
+  graph: {
+    tenantId: process.env.GRAPH_TENANT_ID || '',
+    clientId: process.env.GRAPH_CLIENT_ID || '',
+    clientSecret: process.env.GRAPH_CLIENT_SECRET || '',
+    sender: process.env.GRAPH_SENDER || '',
+  },
   seedAdmin: {
     email: process.env.SEED_ADMIN_EMAIL || 'admin@ahfid.local',
     password: process.env.SEED_ADMIN_PASSWORD || 'ChangeMe!2026',

@@ -27,6 +27,15 @@ services:
         value: https://api.ahfid.org
       - key: CLOUDINARY_URL
         sync: false
+      # Email is optional. Graph (preferred) when all four GRAPH_* are set, else SMTP, else nothing is sent.
+      - key: GRAPH_TENANT_ID
+        sync: false
+      - key: GRAPH_CLIENT_ID
+        sync: false
+      - key: GRAPH_CLIENT_SECRET
+        sync: false
+      - key: GRAPH_SENDER
+        sync: false
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT

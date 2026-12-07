@@ -15,8 +15,14 @@ Keep all three under one registrable domain (ADR 0002). The domains above are pl
 1. **MongoDB Atlas**: create a production database user and a connection string. Add Render's outbound IPs (shown on the
    API service's Connect tab) to the Atlas network access list. Do not open it to `0.0.0.0/0`.
 2. **Cloudinary**: the `CLOUDINARY_URL` for the production account (copy it from the Cloudinary dashboard).
-3. **Email**: SMTP host, port, user and password for the sender in `MAIL_FROM`. Without `SMTP_HOST`, enquiry emails are
-   only logged, so enquiries would reach the admin inbox but nobody would be notified.
+3. **Email (optional)**: it only notifies staff when someone submits an enquiry; nothing else uses email (admin sign-in has
+   no email step). Enquiries are saved and shown in the admin whether or not email is set up. Preferred: Microsoft Graph.
+   Register an app in Entra, add the **Mail.Send** *application* permission and grant admin consent, create a client
+   secret, then set `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET` and `GRAPH_SENDER` (the mailbox that
+   sends). All four are needed. Limit the app to that one mailbox with an Exchange Application Access Policy, otherwise it
+   can send as any mailbox in the organisation. Graph sends as `GRAPH_SENDER`, so `MAIL_FROM` is ignored. Alternative: SMTP
+   (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`), used only when Graph is not configured. With neither, emails are
+   only logged. Render asks for every `sync: false` value; leave the ones you do not use empty.
 4. **First admin**: set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`. The development default password
    (`ChangeMe!2026`) must never be used in production. Change the password again from "My account" after first sign-in.
 5. **Content**: run the seed once against production only if the database is empty (`npm run seed` in `backend/`, with the
@@ -33,7 +39,8 @@ Keep all three under one registrable domain (ADR 0002). The domains above are pl
 ## Checks after deploy
 - `https://api.ahfid.org/health` returns `{"ok":true}`.
 - Sign in at the admin, edit a draft, publish it, and confirm the public site rebuilds and shows it (2 to 4 minutes).
-- Submit the public contact form and confirm the enquiry appears in the admin and the notification email arrives.
+- Submit the public contact form and confirm the enquiry appears in the admin and, if email is configured, that the
+  notification arrives. A Graph failure is written to the API log as `[mail] delivery failed` with the HTTP status and code.
 - Open a legacy URL such as `/about-us/` and confirm it redirects with a 301.
 - Lighthouse and axe on the live URL, and the PWA install prompt on a real phone (not yet done).
 
