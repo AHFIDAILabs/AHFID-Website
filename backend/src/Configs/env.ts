@@ -43,10 +43,11 @@ export const env = {
   // Microsoft Graph app-only mail (client credentials). Needs the Mail.Send application permission, admin-consented.
   // Used in preference to SMTP when all four values are set. Graph always sends as `sender`, so MAIL_FROM is not used.
   graph: {
-    tenantId: process.env.GRAPH_TENANT_ID || '',
-    clientId: process.env.GRAPH_CLIENT_ID || '',
-    clientSecret: process.env.GRAPH_CLIENT_SECRET || '',
-    sender: process.env.GRAPH_SENDER || '',
+    // MS_* names are accepted as aliases (the same values under the names the Azure app registration uses).
+    tenantId: process.env.GRAPH_TENANT_ID || process.env.MS_TENANT_ID || '',
+    clientId: process.env.GRAPH_CLIENT_ID || process.env.MS_CLIENT_ID || '',
+    clientSecret: process.env.GRAPH_CLIENT_SECRET || process.env.MS_CLIENT_SECRET || '',
+    sender: process.env.GRAPH_SENDER || process.env.MS_SENDER || '',
   },
   seedAdmin: {
     email: process.env.SEED_ADMIN_EMAIL || 'admin@ahfid.local',
