@@ -1,0 +1,137 @@
+{
+  "_comment": "Legacy ahfid.org (WordPress) paths -> new routes. 301 redirects. Slugs for the old paths are inferred from the old navigation labels; confirm against a crawl of the live site before launch.",
+  "redirects": [
+    {
+      "from": "/about-us/",
+      "to": "/who-we-are/"
+    },
+    {
+      "from": "/about/",
+      "to": "/who-we-are/"
+    },
+    {
+      "from": "/ahfid-intro/",
+      "to": "/who-we-are/"
+    },
+    {
+      "from": "/about-us/ahfid-intro/",
+      "to": "/who-we-are/"
+    },
+    {
+      "from": "/vision-mission/",
+      "to": "/who-we-are/vision-mission-values/"
+    },
+    {
+      "from": "/vision-and-mission/",
+      "to": "/who-we-are/vision-mission-values/"
+    },
+    {
+      "from": "/our-approach/",
+      "to": "/who-we-are/our-approach/"
+    },
+    {
+      "from": "/our-team/",
+      "to": "/people/"
+    },
+    {
+      "from": "/our-advisors-board/",
+      "to": "/people/board-governance/"
+    },
+    {
+      "from": "/our-advisory-board/",
+      "to": "/people/board-governance/"
+    },
+    {
+      "from": "/our-experience/",
+      "to": "/our-work/"
+    },
+    {
+      "from": "/contact-us/",
+      "to": "/get-involved/general-enquiries/"
+    },
+    {
+      "from": "/implementation-field-support-management/",
+      "to": "/what-we-do/implementation-and-programme-management/"
+    },
+    {
+      "from": "/technical-advisory-consulting-services/",
+      "to": "/what-we-do/technical-advisory-and-strategic-consulting/"
+    },
+    {
+      "from": "/program-monitoring-data-management/",
+      "to": "/what-we-do/monitoring-evaluation-and-learning/"
+    },
+    {
+      "from": "/research-and-evaluation/",
+      "to": "/what-we-do/research-and-evaluation/"
+    },
+    {
+      "from": "/digital-solutions-emerging-technologies/",
+      "to": "/what-we-do/digital-solutions-and-emerging-technologies/"
+    },
+    {
+      "from": "/capacity-building-leadership-development/",
+      "to": "/what-we-do/capacity-building-and-leadership-development/"
+    },
+    {
+      "from": "/training-2026/",
+      "to": "/what-we-do/capacity-building-and-leadership-development/"
+    },
+    {
+      "from": "/work-with-us/",
+      "to": "/get-involved/partner-with-us/"
+    },
+    {
+      "from": "/work-with-us/our-model/",
+      "to": "/get-involved/partner-with-us/"
+    },
+    {
+      "from": "/work-with-us/your-needs/",
+      "to": "/get-involved/partner-with-us/"
+    },
+    {
+      "from": "/our-model/",
+      "to": "/get-involved/partner-with-us/"
+    },
+    {
+      "from": "/your-needs/",
+      "to": "/get-involved/partner-with-us/"
+    },
+    {
+      "from": "/insights/",
+      "to": "/knowledge-hub/"
+    },
+    {
+      "from": "/our-thought-leadership-work/",
+      "to": "/knowledge-hub/articles-insights/"
+    },
+    {
+      "from": "/resources-tools-for-development-success/",
+      "to": "/knowledge-hub/articles-insights/"
+    },
+    {
+      "from": "/reports-publications/",
+      "to": "/knowledge-hub/"
+    },
+    {
+      "from": "/webinar-events/",
+      "to": "/knowledge-hub/events-webinars/"
+    },
+    {
+      "from": "/career-opportunities/",
+      "to": "/get-involved/careers/"
+    },
+    {
+      "from": "/careers/",
+      "to": "/get-involved/careers/"
+    },
+    {
+      "from": "/ai-ethics-governance-fellowship/",
+      "to": "/programmes/ai-ethics-and-governance-fellowship/"
+    },
+    {
+      "from": "/ai-ethics-and-governance-fellowship/",
+      "to": "/programmes/ai-ethics-and-governance-fellowship/"
+    }
+  ]
+}

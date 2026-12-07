@@ -1,0 +1,219 @@
+# Render Blueprint for AHFID: one API and two static sites (ADR 0002).
+# Secrets are marked `sync: false`: Render asks for them in the dashboard and they are never stored in this file.
+# Replace the example domains below with the real ones before the first deploy (see docs/DEPLOYMENT.md).
+services:
+  - type: web
+    name: ahfid-api
+    runtime: node
+    rootDir: backend
+    plan: starter            # a sleeping (free) tier would break the public site's build, which calls this API
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: ahfid
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGINS
+        value: https://www.ahfid.org,https://admin.ahfid.org
+      - key: PUBLIC_API_URL
+        value: https://api.ahfid.org
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        value: AHFID Website <no-reply@ahfid.org>
+      - key: ENQUIRY_NOTIFY_TO
+        value: info@ahfid.org
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SITE_DEPLOY_HOOK_URL
+        sync: false          # the public site's deploy hook, from its Settings page
+      - key: REBUILD_DEBOUNCE_MS
+        value: "30000"
+
+  - type: web
+    name: ahfid-site
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: out
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://api.ahfid.org
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://www.ahfid.org
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /manifest.webmanifest
+        name: Cache-Control
+        value: no-cache
+    routes:
+      # Legacy ahfid.org paths (from frontend/redirects.json). Confirm against a crawl of the old site before launch.
+      - type: redirect
+        source: /about-us
+        destination: /who-we-are/
+      - type: redirect
+        source: /about
+        destination: /who-we-are/
+      - type: redirect
+        source: /ahfid-intro
+        destination: /who-we-are/
+      - type: redirect
+        source: /about-us/ahfid-intro
+        destination: /who-we-are/
+      - type: redirect
+        source: /vision-mission
+        destination: /who-we-are/vision-mission-values/
+      - type: redirect
+        source: /vision-and-mission
+        destination: /who-we-are/vision-mission-values/
+      - type: redirect
+        source: /our-approach
+        destination: /who-we-are/our-approach/
+      - type: redirect
+        source: /our-team
+        destination: /people/
+      - type: redirect
+        source: /our-advisors-board
+        destination: /people/board-governance/
+      - type: redirect
+        source: /our-advisory-board
+        destination: /people/board-governance/
+      - type: redirect
+        source: /our-experience
+        destination: /our-work/
+      - type: redirect
+        source: /contact-us
+        destination: /get-involved/general-enquiries/
+      - type: redirect
+        source: /implementation-field-support-management
+        destination: /what-we-do/implementation-and-programme-management/
+      - type: redirect
+        source: /technical-advisory-consulting-services
+        destination: /what-we-do/technical-advisory-and-strategic-consulting/
+      - type: redirect
+        source: /program-monitoring-data-management
+        destination: /what-we-do/monitoring-evaluation-and-learning/
+      - type: redirect
+        source: /research-and-evaluation
+        destination: /what-we-do/research-and-evaluation/
+      - type: redirect
+        source: /digital-solutions-emerging-technologies
+        destination: /what-we-do/digital-solutions-and-emerging-technologies/
+      - type: redirect
+        source: /capacity-building-leadership-development
+        destination: /what-we-do/capacity-building-and-leadership-development/
+      - type: redirect
+        source: /training-2026
+        destination: /what-we-do/capacity-building-and-leadership-development/
+      - type: redirect
+        source: /work-with-us
+        destination: /get-involved/partner-with-us/
+      - type: redirect
+        source: /work-with-us/our-model
+        destination: /get-involved/partner-with-us/
+      - type: redirect
+        source: /work-with-us/your-needs
+        destination: /get-involved/partner-with-us/
+      - type: redirect
+        source: /our-model
+        destination: /get-involved/partner-with-us/
+      - type: redirect
+        source: /your-needs
+        destination: /get-involved/partner-with-us/
+      - type: redirect
+        source: /insights
+        destination: /knowledge-hub/
+      - type: redirect
+        source: /our-thought-leadership-work
+        destination: /knowledge-hub/articles-insights/
+      - type: redirect
+        source: /resources-tools-for-development-success
+        destination: /knowledge-hub/articles-insights/
+      - type: redirect
+        source: /reports-publications
+        destination: /knowledge-hub/
+      - type: redirect
+        source: /webinar-events
+        destination: /knowledge-hub/events-webinars/
+      - type: redirect
+        source: /career-opportunities
+        destination: /get-involved/careers/
+      - type: redirect
+        source: /careers
+        destination: /get-involved/careers/
+      - type: redirect
+        source: /ai-ethics-governance-fellowship
+        destination: /programmes/ai-ethics-and-governance-fellowship/
+      - type: redirect
+        source: /ai-ethics-and-governance-fellowship
+        destination: /programmes/ai-ethics-and-governance-fellowship/
+
+  - type: web
+    name: ahfid-admin
+    runtime: static
+    rootDir: admin
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: out
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://api.ahfid.org
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://www.ahfid.org
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /manifest.webmanifest
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow

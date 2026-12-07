@@ -1,0 +1,47 @@
+# Deploying AHFID on Render
+
+Three services, defined in `render.yaml` at the repository root (see ADR 0002 and ADR 0003):
+
+| Service | What | Domain (proposed) |
+| --- | --- | --- |
+| `ahfid-api` | Express API, Node web service | `api.ahfid.org` |
+| `ahfid-site` | Public site, static export | `www.ahfid.org` |
+| `ahfid-admin` | Admin dashboard, static export | `admin.ahfid.org` |
+
+Keep all three under one registrable domain (ADR 0002). The domains above are placeholders: change them in
+`render.yaml` (`CLIENT_ORIGINS`, `PUBLIC_API_URL`, `NEXT_PUBLIC_*`) if the client chooses others.
+
+## Before the first deploy
+1. **MongoDB Atlas**: create a production database user and a connection string. Add Render's outbound IPs (shown on the
+   API service's Connect tab) to the Atlas network access list. Do not open it to `0.0.0.0/0`.
+2. **Cloudinary**: the `CLOUDINARY_URL` for the production account (copy it from the Cloudinary dashboard).
+3. **Email**: SMTP host, port, user and password for the sender in `MAIL_FROM`. Without `SMTP_HOST`, enquiry emails are
+   only logged, so enquiries would reach the admin inbox but nobody would be notified.
+4. **First admin**: set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`. The development default password
+   (`ChangeMe!2026`) must never be used in production. Change the password again from "My account" after first sign-in.
+5. **Content**: run the seed once against production only if the database is empty (`npm run seed` in `backend/`, with the
+   production `MONGODB_URI`). Seeding never overwrites existing data.
+
+## Deploy order
+1. Create the Blueprint from `render.yaml`. Fill in the prompted secrets.
+2. Wait for `ahfid-api` to pass its health check (`/health`).
+3. Create a **deploy hook** for `ahfid-site` (Settings, Deploy Hook) and put its URL in the API's
+   `SITE_DEPLOY_HOOK_URL`. After that, publishing in the admin rebuilds the public site by itself.
+4. Trigger a manual deploy of `ahfid-site` and `ahfid-admin` (they need the API reachable to build).
+5. Attach the custom domains and wait for the TLS certificates.
+
+## Checks after deploy
+- `https://api.ahfid.org/health` returns `{"ok":true}`.
+- Sign in at the admin, edit a draft, publish it, and confirm the public site rebuilds and shows it (2 to 4 minutes).
+- Submit the public contact form and confirm the enquiry appears in the admin and the notification email arrives.
+- Open a legacy URL such as `/about-us/` and confirm it redirects with a 301.
+- Lighthouse and axe on the live URL, and the PWA install prompt on a real phone (not yet done).
+
+## Known gaps to close before launch
+- **Redirects**: `frontend/redirects.json` slugs were inferred from the old navigation. Confirm against a crawl of the
+  live ahfid.org, then regenerate the `routes` in `render.yaml`.
+- **Security headers**: the file sets the basic set. A Content-Security-Policy is not included yet; add it once the final
+  third-party origins (Cloudinary, any analytics) are known.
+- **Backups**: enable Atlas backups; the API holds no files of its own in production (media lives in Cloudinary).
+- **Not verified here**: `render.yaml` has been written to Render's Blueprint format but has not been applied to a real
+  Render account, and a production build of the two sites has not been run in this session.

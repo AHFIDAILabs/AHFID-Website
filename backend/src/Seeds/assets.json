@@ -1,0 +1,392 @@
+{
+  "logos/ahfid-logo": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796135452/ahfid/seed/logos/ahfid-logo.png",
+    "publicId": "ahfid/seed/logos/ahfid-logo",
+    "width": 253,
+    "height": 80
+  },
+  "logos/ahfid-white": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796135453/ahfid/seed/logos/ahfid-white.png",
+    "publicId": "ahfid/seed/logos/ahfid-white",
+    "width": 1400,
+    "height": 647
+  },
+  "partners/agile-kaduna": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796135454/ahfid/seed/partners/agile-kaduna.png",
+    "publicId": "ahfid/seed/partners/agile-kaduna",
+    "width": 222,
+    "height": 119
+  },
+  "partners/ahni": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203825/ahfid/seed/partners/ahni.png",
+    "publicId": "ahfid/seed/partners/ahni",
+    "width": 1178,
+    "height": 463
+  },
+  "partners/apin": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203358/ahfid/seed/partners/apin.png",
+    "publicId": "ahfid/seed/partners/apin",
+    "width": 1100,
+    "height": 1100
+  },
+  "partners/arfh": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796135455/ahfid/seed/partners/arfh.png",
+    "publicId": "ahfid/seed/partners/arfh",
+    "width": 207,
+    "height": 69
+  },
+  "partners/bloomberg": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203830/ahfid/seed/partners/bloomberg.png",
+    "publicId": "ahfid/seed/partners/bloomberg",
+    "width": 960,
+    "height": 301
+  },
+  "partners/cbm": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796135456/ahfid/seed/partners/cbm.png",
+    "publicId": "ahfid/seed/partners/cbm",
+    "width": 237,
+    "height": 132
+  },
+  "partners/cccrn": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203361/ahfid/seed/partners/cccrn.png",
+    "publicId": "ahfid/seed/partners/cccrn",
+    "width": 300,
+    "height": 120
+  },
+  "partners/cleen": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203833/ahfid/seed/partners/cleen.jpg",
+    "publicId": "ahfid/seed/partners/cleen",
+    "width": 300,
+    "height": 73
+  },
+  "partners/gatefield": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796135457/ahfid/seed/partners/gatefield.png",
+    "publicId": "ahfid/seed/partners/gatefield",
+    "width": 304,
+    "height": 118
+  },
+  "partners/gghn": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796135458/ahfid/seed/partners/gghn.png",
+    "publicId": "ahfid/seed/partners/gghn",
+    "width": 260,
+    "height": 68
+  },
+  "partners/halg": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203364/ahfid/seed/partners/halg.png",
+    "publicId": "ahfid/seed/partners/halg",
+    "width": 300,
+    "height": 120
+  },
+  "partners/naca": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796135459/ahfid/seed/partners/naca.png",
+    "publicId": "ahfid/seed/partners/naca",
+    "width": 145,
+    "height": 131
+  },
+  "partners/nfwp": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796135460/ahfid/seed/partners/nfwp.png",
+    "publicId": "ahfid/seed/partners/nfwp",
+    "width": 232,
+    "height": 122
+  },
+  "partners/palladium": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203840/ahfid/seed/partners/palladium.svg",
+    "publicId": "ahfid/seed/partners/palladium",
+    "width": 100,
+    "height": 32
+  },
+  "partners/policy-innovation-centre": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203367/ahfid/seed/partners/policy-innovation-centre.png",
+    "publicId": "ahfid/seed/partners/policy-innovation-centre",
+    "width": 300,
+    "height": 120
+  },
+  "partners/toronto-aimlab": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203843/ahfid/seed/partners/toronto-aimlab.png",
+    "publicId": "ahfid/seed/partners/toronto-aimlab",
+    "width": 1019,
+    "height": 245
+  },
+  "partners/undp": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203845/ahfid/seed/partners/undp.png",
+    "publicId": "ahfid/seed/partners/undp",
+    "width": 960,
+    "height": 1949
+  },
+  "partners/unfpa": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796135461/ahfid/seed/partners/unfpa.png",
+    "publicId": "ahfid/seed/partners/unfpa",
+    "width": 232,
+    "height": 125
+  },
+  "partners/usaid": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203847/ahfid/seed/partners/usaid.svg",
+    "publicId": "ahfid/seed/partners/usaid",
+    "width": 239,
+    "height": 71
+  },
+  "partners/world-bank": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796135462/ahfid/seed/partners/world-bank.png",
+    "publicId": "ahfid/seed/partners/world-bank",
+    "width": 271,
+    "height": 129
+  },
+  "partners/yilf": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796203851/ahfid/seed/partners/yilf.png",
+    "publicId": "ahfid/seed/partners/yilf",
+    "width": 533,
+    "height": 207
+  },
+  "summit/feature-121": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202356/ahfid/seed/summit/feature-121.jpg",
+    "publicId": "ahfid/seed/summit/feature-121",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/gallery-002": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202359/ahfid/seed/summit/gallery-002.jpg",
+    "publicId": "ahfid/seed/summit/gallery-002",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/gallery-006": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202362/ahfid/seed/summit/gallery-006.jpg",
+    "publicId": "ahfid/seed/summit/gallery-006",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/gallery-016": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202364/ahfid/seed/summit/gallery-016.jpg",
+    "publicId": "ahfid/seed/summit/gallery-016",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/gallery-038": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202367/ahfid/seed/summit/gallery-038.jpg",
+    "publicId": "ahfid/seed/summit/gallery-038",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/gallery-045": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202370/ahfid/seed/summit/gallery-045.jpg",
+    "publicId": "ahfid/seed/summit/gallery-045",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/gallery-066": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202373/ahfid/seed/summit/gallery-066.jpg",
+    "publicId": "ahfid/seed/summit/gallery-066",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/gallery-075": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202375/ahfid/seed/summit/gallery-075.jpg",
+    "publicId": "ahfid/seed/summit/gallery-075",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/gallery-086": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202377/ahfid/seed/summit/gallery-086.jpg",
+    "publicId": "ahfid/seed/summit/gallery-086",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/gallery-106": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202379/ahfid/seed/summit/gallery-106.jpg",
+    "publicId": "ahfid/seed/summit/gallery-106",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/gallery-122": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202381/ahfid/seed/summit/gallery-122.jpg",
+    "publicId": "ahfid/seed/summit/gallery-122",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/gallery-170": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202383/ahfid/seed/summit/gallery-170.jpg",
+    "publicId": "ahfid/seed/summit/gallery-170",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/gallery-173": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202386/ahfid/seed/summit/gallery-173.jpg",
+    "publicId": "ahfid/seed/summit/gallery-173",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/hero-000": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202389/ahfid/seed/summit/hero-000.jpg",
+    "publicId": "ahfid/seed/summit/hero-000",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/hero-020": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202395/ahfid/seed/summit/hero-020.jpg",
+    "publicId": "ahfid/seed/summit/hero-020",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/hero-055": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202400/ahfid/seed/summit/hero-055.jpg",
+    "publicId": "ahfid/seed/summit/hero-055",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/hero-142": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202404/ahfid/seed/summit/hero-142.jpg",
+    "publicId": "ahfid/seed/summit/hero-142",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/hero-148": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202407/ahfid/seed/summit/hero-148.jpg",
+    "publicId": "ahfid/seed/summit/hero-148",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-001": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202410/ahfid/seed/summit/more-001.jpg",
+    "publicId": "ahfid/seed/summit/more-001",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-009": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202412/ahfid/seed/summit/more-009.jpg",
+    "publicId": "ahfid/seed/summit/more-009",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-012": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202414/ahfid/seed/summit/more-012.jpg",
+    "publicId": "ahfid/seed/summit/more-012",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-019": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202417/ahfid/seed/summit/more-019.jpg",
+    "publicId": "ahfid/seed/summit/more-019",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-021": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202420/ahfid/seed/summit/more-021.jpg",
+    "publicId": "ahfid/seed/summit/more-021",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-030": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202423/ahfid/seed/summit/more-030.jpg",
+    "publicId": "ahfid/seed/summit/more-030",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-033": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202428/ahfid/seed/summit/more-033.jpg",
+    "publicId": "ahfid/seed/summit/more-033",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-037": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202431/ahfid/seed/summit/more-037.jpg",
+    "publicId": "ahfid/seed/summit/more-037",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-042": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202437/ahfid/seed/summit/more-042.jpg",
+    "publicId": "ahfid/seed/summit/more-042",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-049": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202444/ahfid/seed/summit/more-049.jpg",
+    "publicId": "ahfid/seed/summit/more-049",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-052": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202448/ahfid/seed/summit/more-052.jpg",
+    "publicId": "ahfid/seed/summit/more-052",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-062": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202450/ahfid/seed/summit/more-062.jpg",
+    "publicId": "ahfid/seed/summit/more-062",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-069": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202453/ahfid/seed/summit/more-069.jpg",
+    "publicId": "ahfid/seed/summit/more-069",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-082": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202456/ahfid/seed/summit/more-082.jpg",
+    "publicId": "ahfid/seed/summit/more-082",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-099": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202460/ahfid/seed/summit/more-099.jpg",
+    "publicId": "ahfid/seed/summit/more-099",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-105": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202462/ahfid/seed/summit/more-105.jpg",
+    "publicId": "ahfid/seed/summit/more-105",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-113": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202464/ahfid/seed/summit/more-113.jpg",
+    "publicId": "ahfid/seed/summit/more-113",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-117": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202467/ahfid/seed/summit/more-117.jpg",
+    "publicId": "ahfid/seed/summit/more-117",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-137": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202469/ahfid/seed/summit/more-137.jpg",
+    "publicId": "ahfid/seed/summit/more-137",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-141": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202471/ahfid/seed/summit/more-141.jpg",
+    "publicId": "ahfid/seed/summit/more-141",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-151": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202473/ahfid/seed/summit/more-151.jpg",
+    "publicId": "ahfid/seed/summit/more-151",
+    "width": 1024,
+    "height": 684
+  },
+  "summit/more-165": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202475/ahfid/seed/summit/more-165.jpg",
+    "publicId": "ahfid/seed/summit/more-165",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-169": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202477/ahfid/seed/summit/more-169.jpg",
+    "publicId": "ahfid/seed/summit/more-169",
+    "width": 1024,
+    "height": 683
+  },
+  "summit/more-174": {
+    "url": "https://res.cloudinary.com/ds0wznnj9/image/upload/v1796202479/ahfid/seed/summit/more-174.jpg",
+    "publicId": "ahfid/seed/summit/more-174",
+    "width": 1024,
+    "height": 684
+  }
+}

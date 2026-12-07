@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/montserrat';
+
+@theme {
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-red: #aa1f29;
+  --color-red-mid: #ba4b53;
+  --color-red-light: #cc787e;
+  --color-red-tint: #f6e7e8;
+  --color-charcoal: #464646;
+  --color-gray-mid: #6b6b6b;
+  --color-gray-light: #909090;
+  --color-surface: #f4f3f1;
+  --color-ink: #2b2b2b;
+  --color-ink-soft: #383838;
+  --color-line: #e3e1df;
+  --color-success: #2e7d4f;
+  --color-warning: #c77f1a;
+  --color-error: #b23a3a;
+  --radius-DEFAULT: 8px;
+}
+
+html { color-scheme: light; }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-charcoal);
+  background: var(--color-surface);
+  font-size: 14px;
+  line-height: 1.5;
+}
+:focus-visible { outline: 2px solid var(--color-red); outline-offset: 2px; }
+dialog::backdrop { background: rgb(70 70 70 / 0.6); }
+dialog { margin: auto; }
+
+/* Cards: a hairline border and a barely-there shadow, so panels read as layers rather than outlines. */
+.card { background: #fff; border: 1px solid var(--color-line); border-radius: 12px; box-shadow: 0 1px 2px rgb(47 47 47 / 0.05); }
+.card-link { transition: box-shadow 180ms ease, border-color 180ms ease, translate 180ms ease; }
+.card-link:hover { border-color: #d8b6b9; box-shadow: 0 10px 24px rgb(47 47 47 / 0.10); translate: 0 -2px; }
+@keyframes rise { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: none; } }
+.rise { animation: rise 450ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0) * 70ms); }
+.bar-grow { transform-origin: left; animation: grow 700ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0) * 60ms + 150ms); }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ring-draw { animation: ring 900ms cubic-bezier(.2,.7,.2,1) both 200ms; }
+@keyframes ring { from { stroke-dasharray: 0 999; } }
+
+@keyframes skel { 0% { opacity: .55 } 50% { opacity: 1 } 100% { opacity: .55 } }
+.skeleton { background: var(--color-line); border-radius: 6px; animation: skel 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .skeleton, .rise, .bar-grow, .ring-draw { animation: none; } .card-link:hover { translate: none; } }
