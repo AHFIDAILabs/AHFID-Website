@@ -37,23 +37,32 @@ function cached<T>(key: string, fn: () => Promise<T>): Promise<T> {
   return memo.get(key) as Promise<T>;
 }
 
+/** Production builds only: how long to wait for an API that answers with no content (it may be mid-redeploy). */
+const EMPTY_RETRIES = Number(process.env.API_EMPTY_RETRIES || 6);
+const EMPTY_WAIT_MS = Number(process.env.API_EMPTY_WAIT_MS || 10000);
+
 /** Fetches every page of a list endpoint. */
 async function listAll<T>(resource: string, query = '', required = false): Promise<T[]> {
   return cached(`list:${resource}?${query}`, async () => {
-    const out: T[] = [];
-    for (let page = 1; page <= 20; page++) {
-      const r = await request<T[]>(`/${resource}?limit=100&page=${page}${query ? `&${query}` : ''}`);
-      if (!r) {
-        // An unreachable API must stop a production build; publishing an empty site would be worse.
-        if (isProductionBuild) throw new Error(`Content API unreachable while fetching "${resource}" (${API_BASE}). Refusing to build an incomplete site.`);
-        break;
+    for (let attempt = 0; ; attempt++) {
+      const out: T[] = [];
+      for (let page = 1; page <= 20; page++) {
+        const r = await request<T[]>(`/${resource}?limit=100&page=${page}${query ? `&${query}` : ''}`);
+        if (!r) {
+          // An unreachable API must stop a production build; publishing an empty site would be worse.
+          if (isProductionBuild) throw new Error(`Content API unreachable while fetching "${resource}" (${API_BASE}). Refusing to build an incomplete site.`);
+          break;
+        }
+        out.push(...r.data);
+        if (!r.meta?.pages || page >= r.meta.pages) break;
       }
-      out.push(...r.data);
-      if (!r.meta?.pages || page >= r.meta.pages) break;
+      if (out.length > 0 || !required || !isProductionBuild) return out;
+      // A reachable API that returns nothing (an empty database, or an API being swapped out during a deploy) must not be
+      // published. Wait and ask again before giving up.
+      if (attempt >= EMPTY_RETRIES) throw new Error(`Content API returned no "${resource}" after ${EMPTY_RETRIES + 1} tries (${API_BASE}). Refusing to build a site with no content. Check the API's MONGODB_URI and MONGODB_DB_NAME.`);
+      console.warn(`[api] "${resource}" came back empty; retrying in ${EMPTY_WAIT_MS / 1000}s (${attempt + 1}/${EMPTY_RETRIES})`);
+      await sleep(EMPTY_WAIT_MS);
     }
-    // A reachable API that returns nothing (for example one connected to an empty database) must not be published either.
-    if (required && isProductionBuild && out.length === 0) throw new Error(`Content API returned no "${resource}" (${API_BASE}). Refusing to build a site with no content. Check the API's MONGODB_URI and MONGODB_DB_NAME.`);
-    return out;
   });
 }
 
@@ -62,9 +71,13 @@ async function one<T>(resource: string, slug: string): Promise<T | null> {
 }
 
 export const getSettings = () => cached('settings', async () => {
-  const data = (await request<Settings>('/settings'))?.data;
-  if (!data && isProductionBuild) throw new Error(`Content API has no site settings (${API_BASE}). Refusing to build an incomplete site. Check the API's MONGODB_URI and MONGODB_DB_NAME, and that the database was seeded.`);
-  return data ?? ({} as Settings);
+  for (let attempt = 0; ; attempt++) {
+    const data = (await request<Settings>('/settings'))?.data;
+    if (data || !isProductionBuild) return data ?? ({} as Settings);
+    if (attempt >= EMPTY_RETRIES) throw new Error(`Content API has no site settings after ${EMPTY_RETRIES + 1} tries (${API_BASE}). Refusing to build an incomplete site. Check the API's MONGODB_URI and MONGODB_DB_NAME, and that the database was seeded.`);
+    console.warn(`[api] site settings missing; retrying in ${EMPTY_WAIT_MS / 1000}s (${attempt + 1}/${EMPTY_RETRIES})`);
+    await sleep(EMPTY_WAIT_MS);
+  }
 });
 export const getPage = (slug: string) => one<PageDoc>('pages', slug);
 export const getCapabilities = () => listAll<Capability>('capabilities', 'sort=order', true);
