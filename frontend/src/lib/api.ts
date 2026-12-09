@@ -38,7 +38,7 @@ function cached<T>(key: string, fn: () => Promise<T>): Promise<T> {
 }
 
 /** Fetches every page of a list endpoint. */
-async function listAll<T>(resource: string, query = ''): Promise<T[]> {
+async function listAll<T>(resource: string, query = '', required = false): Promise<T[]> {
   return cached(`list:${resource}?${query}`, async () => {
     const out: T[] = [];
     for (let page = 1; page <= 20; page++) {
@@ -51,6 +51,8 @@ async function listAll<T>(resource: string, query = ''): Promise<T[]> {
       out.push(...r.data);
       if (!r.meta?.pages || page >= r.meta.pages) break;
     }
+    // A reachable API that returns nothing (for example one connected to an empty database) must not be published either.
+    if (required && isProductionBuild && out.length === 0) throw new Error(`Content API returned no "${resource}" (${API_BASE}). Refusing to build a site with no content. Check the API's MONGODB_URI and MONGODB_DB_NAME.`);
     return out;
   });
 }
@@ -59,19 +61,23 @@ async function one<T>(resource: string, slug: string): Promise<T | null> {
   return cached(`one:${resource}/${slug}`, async () => (await request<T>(`/${resource}/${encodeURIComponent(slug)}`))?.data ?? null);
 }
 
-export const getSettings = () => cached('settings', async () => (await request<Settings>('/settings'))?.data ?? ({} as Settings));
+export const getSettings = () => cached('settings', async () => {
+  const data = (await request<Settings>('/settings'))?.data;
+  if (!data && isProductionBuild) throw new Error(`Content API has no site settings (${API_BASE}). Refusing to build an incomplete site. Check the API's MONGODB_URI and MONGODB_DB_NAME, and that the database was seeded.`);
+  return data ?? ({} as Settings);
+});
 export const getPage = (slug: string) => one<PageDoc>('pages', slug);
-export const getCapabilities = () => listAll<Capability>('capabilities', 'sort=order');
+export const getCapabilities = () => listAll<Capability>('capabilities', 'sort=order', true);
 export const getCapability = (slug: string) => one<Capability>('capabilities', slug);
-export const getProjects = () => listAll<Project>('projects');
+export const getProjects = () => listAll<Project>('projects', '', true);
 export const getProject = (slug: string) => one<Project>('projects', slug);
 export const getPublications = () => listAll<Publication>('publications');
 export const getPublication = (slug: string) => one<Publication>('publications', slug);
-export const getPeople = () => listAll<Person>('people');
+export const getPeople = () => listAll<Person>('people', '', true);
 export const getPerson = (slug: string) => one<Person>('people', slug);
 export const getProgrammes = () => listAll<Programme>('programmes');
 export const getProgramme = (slug: string) => one<Programme>('programmes', slug);
-export const getPartners = () => listAll<Partner>('partners');
+export const getPartners = () => listAll<Partner>('partners', '', true);
 export const getTestimonials = () => listAll<Testimonial>('testimonials');
 export const getJobs = () => listAll<Job>('jobs');
 export const getJob = (slug: string) => one<Job>('jobs', slug);
