@@ -37,6 +37,15 @@ function cached<T>(key: string, fn: () => Promise<T>): Promise<T> {
   return memo.get(key) as Promise<T>;
 }
 
+/** What the API actually answers right now, for the build log when it returns no content. */
+async function diagnose(path: string): Promise<string> {
+  const peek = async (u: string) => {
+    try { const r = await fetch(u, { signal: AbortSignal.timeout(15000) }); return `HTTP ${r.status} ${(await r.text()).replace(/\s+/g, ' ').slice(0, 300)}`; }
+    catch (e) { return `failed: ${(e as Error).message}`; }
+  };
+  return `request ${API_BASE}${path} -> ${await peek(`${API_BASE}${path}`)} | ${API_ORIGIN}/health -> ${await peek(`${API_ORIGIN}/health`)}`;
+}
+
 /** Production builds only: how long to wait for an API that answers with no content (it may be mid-redeploy). */
 const EMPTY_RETRIES = Number(process.env.API_EMPTY_RETRIES || 6);
 const EMPTY_WAIT_MS = Number(process.env.API_EMPTY_WAIT_MS || 10000);
@@ -59,7 +68,7 @@ async function listAll<T>(resource: string, query = '', required = false): Promi
       if (out.length > 0 || !required || !isProductionBuild) return out;
       // A reachable API that returns nothing (an empty database, or an API being swapped out during a deploy) must not be
       // published. Wait and ask again before giving up.
-      if (attempt >= EMPTY_RETRIES) throw new Error(`Content API returned no "${resource}" after ${EMPTY_RETRIES + 1} tries (${API_BASE}). Refusing to build a site with no content. Check the API's MONGODB_URI and MONGODB_DB_NAME.`);
+      if (attempt >= EMPTY_RETRIES) throw new Error(`Content API returned no "${resource}" after ${EMPTY_RETRIES + 1} tries (${API_BASE}). Refusing to build a site with no content. Check the API's MONGODB_URI and MONGODB_DB_NAME. Diagnostics: ${await diagnose(`/${resource}?limit=100&page=1${query ? `&${query}` : ''}`)}`);
       console.warn(`[api] "${resource}" came back empty; retrying in ${EMPTY_WAIT_MS / 1000}s (${attempt + 1}/${EMPTY_RETRIES})`);
       await sleep(EMPTY_WAIT_MS);
     }
