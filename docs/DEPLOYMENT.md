@@ -61,9 +61,10 @@ dashboard. `MONGODB_DB_NAME` is therefore set in `render.yaml` (`AHFID-Website`,
 If the database is ever renamed, change it there. `/health` reports 503 until the database is connected, and the public
 site build refuses to finish when the API returns no settings or no projects, people, partners or capabilities.
 
-## Trying it before the domains exist
-`NEXT_PUBLIC_*` values are baked into the static sites at build time, and `CLIENT_ORIGINS` must match the browser origin
-exactly. To test on Render's own URLs first, set these to the `*.onrender.com` addresses (edit `render.yaml` before you
-create the Blueprint, or change the values in the dashboard and redeploy): `CLIENT_ORIGINS`, `PUBLIC_API_URL`,
-`NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_SITE_URL`. Switch them back to the real domains when you attach them, and
-redeploy both static sites so the new API address is baked in.
+## Using Render's own addresses, and moving to the custom domains
+`render.yaml` currently uses `https://ahfid-api.onrender.com`, `https://ahfid-site.onrender.com` and
+`https://ahfid-admin.onrender.com`, so everything works before the domains exist. `NEXT_PUBLIC_*` values are baked into
+the static sites at build time, and `CLIENT_ORIGINS` must match the browser origin exactly. Render re-applies the values
+in `render.yaml` on every sync, so never rely on editing them in the dashboard. To move to the real domains, change
+`CLIENT_ORIGINS`, `PUBLIC_API_URL` and the `NEXT_PUBLIC_*` values in `render.yaml`, push, and let both sites rebuild.
+

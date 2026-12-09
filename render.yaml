@@ -1,6 +1,8 @@
 # Render Blueprint for AHFID: one API and two static sites (ADR 0002).
 # Secrets are marked `sync: false`: Render asks for them in the dashboard and they are never stored in this file.
-# Replace the example domains below with the real ones before the first deploy (see docs/DEPLOYMENT.md).
+# The URLs below are Render's own addresses, so the site works before the custom domains exist. Render re-applies every
+# `value:` here on each Blueprint sync (each push), so change them HERE, not in the dashboard, when the real domains are
+# attached: CLIENT_ORIGINS, PUBLIC_API_URL and NEXT_PUBLIC_* (see docs/DEPLOYMENT.md), then redeploy both static sites.
 services:
   - type: web
     name: ahfid-api
@@ -22,9 +24,9 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CLIENT_ORIGINS
-        value: https://www.ahfid.org,https://admin.ahfid.org
+        value: https://ahfid-site.onrender.com,https://ahfid-admin.onrender.com
       - key: PUBLIC_API_URL
-        value: https://api.ahfid.org
+        value: https://ahfid-api.onrender.com
       - key: CLOUDINARY_URL
         sync: false
       # Email is optional. Graph (preferred) when all four GRAPH_* are set, else SMTP, else nothing is sent.
@@ -67,9 +69,9 @@ services:
       - key: NODE_VERSION
         value: "22"          # Next.js 16 needs Node 20.9 or newer; pin it so a Render default change cannot break the build
       - key: NEXT_PUBLIC_API_URL
-        value: https://api.ahfid.org
+        value: https://ahfid-api.onrender.com
       - key: NEXT_PUBLIC_SITE_URL
-        value: https://www.ahfid.org
+        value: https://ahfid-site.onrender.com
     headers:
       - path: /*
         name: X-Content-Type-Options
@@ -204,9 +206,9 @@ services:
       - key: NODE_VERSION
         value: "22"          # Next.js 16 needs Node 20.9 or newer; pin it so a Render default change cannot break the build
       - key: NEXT_PUBLIC_API_URL
-        value: https://api.ahfid.org
+        value: https://ahfid-api.onrender.com
       - key: NEXT_PUBLIC_SITE_URL
-        value: https://www.ahfid.org
+        value: https://ahfid-site.onrender.com
     headers:
       - path: /*
         name: X-Content-Type-Options
