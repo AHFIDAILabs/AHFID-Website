@@ -2,6 +2,7 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+import mongoose from 'mongoose';
 import { corsOptions } from './Configs/cors';
 import { UPLOAD_DIR } from './Configs/storage';
 import { errorHandler, notFound } from './Middlewares/errorHandler';
@@ -26,7 +27,11 @@ export function createApp() {
     }),
   );
 
-  app.get('/health', (_req, res) => res.json({ ok: true }));
+  // Healthy only once the database is connected, so Render never routes traffic to an API that cannot read content yet.
+  app.get('/health', (_req, res) => {
+    const db = mongoose.connection.readyState === 1;
+    res.status(db ? 200 : 503).json({ ok: db });
+  });
   app.use('/api/v1', apiRoutes);
 
   app.use(notFound);

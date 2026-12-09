@@ -55,6 +55,12 @@ Keep all three under one registrable domain (ADR 0002). The domains above are pl
 - **Not verified**: `render.yaml` has not been applied to a real Render account, and the API has not been started against
   the production database.
 
+## Database name and Blueprint syncs
+Render re-applies every `value:` in `render.yaml` on each Blueprint sync (each push), overwriting anything edited in the
+dashboard. `MONGODB_DB_NAME` is therefore set in `render.yaml` (`AHFID-Website`, the database that holds the content).
+If the database is ever renamed, change it there. `/health` reports 503 until the database is connected, and the public
+site build refuses to finish when the API returns no settings or no projects, people, partners or capabilities.
+
 ## Trying it before the domains exist
 `NEXT_PUBLIC_*` values are baked into the static sites at build time, and `CLIENT_ORIGINS` must match the browser origin
 exactly. To test on Render's own URLs first, set these to the `*.onrender.com` addresses (edit `render.yaml` before you
